@@ -1,0 +1,9 @@
+department_id,department_name,bed_capacity,sla_wait_minutes,total_admissions,total_discharges,patient_bed_days,available_bed_days,bed_occupancy_pct,avg_waiting_time_min,sla_compliance_pct,avg_length_of_stay_days,readmissions_30d,readmission_rate_pct,avg_satisfaction,total_revenue_usd
+DEPT-01,General Medicine,12,35,1424,1410,6911,8772,78.78,29.4,66.6,4.86,205,14.4,4.08,7059716
+DEPT-02,Emergency,9,25,1600,1591,5508,6579,83.72,42.5,18.1,3.45,284,17.75,3.52,8520921
+DEPT-03,Cardiology,9,30,886,880,5510,6579,83.75,27,60.7,6.24,196,22.12,4.04,12062845
+DEPT-04,Orthopedics,7,40,717,712,3854,5117,75.32,37.4,57.9,5.39,85,11.85,4,7390393
+DEPT-05,Pediatrics,5,25,757,755,2453,3655,67.11,22.1,64.3,3.24,87,11.49,4.08,2448199
+DEPT-06,Neurology,6,35,528,525,3458,4386,78.84,31.7,59.5,6.58,107,20.27,4.02,6455279
+DEPT-07,Oncology,5,30,430,423,2480,3655,67.85,22.5,77.9,5.81,101,23.49,4.13,5895569
+DEPT-08,Maternity,4,20,707,703,1895,2924,64.81,15.6,80.1,2.69,62,8.77,4.11,2560089

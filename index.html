@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Healthcare Data Analytics &amp; Patient Insights Dashboard</title>
+  <link rel="stylesheet" href="dashboard/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Executive Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+        </div>
+        <div>
+          <h1>MetroCare Healthcare Analytics</h1>
+          <p class="subtitle">Patient Insights &amp; Hospital Operations Dashboard &middot; <span id="header-range">2024 – 2025</span></p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span class="record-pill" id="active-records-pill">7,049 encounters</span>
+        <button class="btn btn-ghost" id="btn-reset" title="Reset all filters">Reset Filters</button>
+        <button class="btn btn-primary" id="btn-export" title="Download filtered encounters as CSV">Export CSV</button>
+        <button class="btn btn-icon" id="btn-theme" title="Toggle light / dark theme" aria-label="Toggle theme">
+          <span id="theme-icon">&#9790;</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Slicer / Filter Strip -->
+    <section class="filter-bar" aria-label="Dashboard Filters">
+      <label class="filter-group">
+        <span>Year</span>
+        <select id="filter-year">
+          <option value="all">All Years (2024–2025)</option>
+          <option value="2024">2024</option>
+          <option value="2025">2025</option>
+        </select>
+      </label>
+
+      <label class="filter-group">
+        <span>Department</span>
+        <select id="filter-dept">
+          <option value="all">All Departments</option>
+        </select>
+      </label>
+
+      <label class="filter-group">
+        <span>Admission Type</span>
+        <select id="filter-type">
+          <option value="all">All Types</option>
+        </select>
+      </label>
+
+      <label class="filter-group">
+        <span>Insurance</span>
+        <select id="filter-ins">
+          <option value="all">All Payers</option>
+        </select>
+      </label>
+
+      <label class="filter-group">
+        <span>Gender</span>
+        <select id="filter-gender">
+          <option value="all">All Genders</option>
+        </select>
+      </label>
+
+      <label class="filter-group">
+        <span>Chronic Condition</span>
+        <select id="filter-chronic">
+          <option value="all">All Patients</option>
+          <option value="1">Chronic: Yes</option>
+          <option value="0">Chronic: No</option>
+        </select>
+      </label>
+    </section>
+
+    <!-- Power BI-style Page Tabs -->
+    <nav class="tab-bar" role="tablist">
+      <button class="tab active" role="tab" aria-selected="true" data-tab="overview">Operations Overview</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="quality">Quality &amp; Readmissions</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="records">Patient Encounters</button>
+    </nav>
+
+    <!-- TAB 1: OPERATIONS OVERVIEW -->
+    <main id="tab-overview" class="tab-panel active">
+      <section class="kpi-grid" id="kpi-grid" aria-label="Key Performance Indicators"></section>
+
+      <section class="insight-strip" id="insight-strip"></section>
+
+      <div class="chart-grid-2">
+        <article class="card span-wide">
+          <div class="card-header">
+            <div>
+              <h2>Monthly Admissions vs. Discharges</h2>
+              <p class="card-sub">Patient inflow, outflow, and seasonal winter surge</p>
+            </div>
+            <div class="legend-inline">
+              <span><i class="dot" style="background:var(--accent-navy)"></i>Admissions</span>
+              <span><i class="dot" style="background:var(--accent-teal)"></i>Discharges</span>
+            </div>
+          </div>
+          <div class="chart-box" id="chart-monthly-flow"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2>Admission Type Mix</h2>
+              <p class="card-sub">Share of filtered encounters</p>
+            </div>
+          </div>
+          <div class="chart-box donut-layout" id="chart-admit-type"></div>
+        </article>
+      </div>
+
+      <div class="chart-grid-2 equal">
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2>Department Volume &amp; Bed Occupancy</h2>
+              <p class="card-sub">Click a department bar to cross-filter</p>
+            </div>
+            <span class="badge badge-muted">85% target cap</span>
+          </div>
+          <div class="chart-box" id="chart-dept-occ"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2>Avg Waiting Time vs. SLA Target</h2>
+              <p class="card-sub">Minutes from arrival to care; amber marker = SLA</p>
+            </div>
+            <div class="legend-inline">
+              <span><i class="dot" style="background:var(--accent-navy)"></i>Met</span>
+              <span><i class="dot" style="background:var(--accent-coral)"></i>Breach</span>
+              <span><i class="dot" style="background:var(--accent-amber)"></i>SLA</span>
+            </div>
+          </div>
+          <div class="chart-box" id="chart-wait-sla"></div>
+        </article>
+      </div>
+
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <h2>Department Operational Scorecard</h2>
+            <p class="card-sub">Comprehensive operational, quality, and financial breakdown</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="dept-scorecard-table"></table>
+        </div>
+      </article>
+    </main>
+
+    <!-- TAB 2: QUALITY & READMISSIONS -->
+    <main id="tab-quality" class="tab-panel">
+      <div class="chart-grid-2 equal">
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2>30-Day Readmission Rate by Department</h2>
+              <p class="card-sub">High-risk specialties &amp; revenue impact share</p>
+            </div>
+          </div>
+          <div class="chart-box" id="chart-dept-readmit"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2>Insurance Payer Revenue Mix</h2>
+              <p class="card-sub">Total billed USD and encounter share</p>
+            </div>
+          </div>
+          <div class="chart-box" id="chart-payer-mix"></div>
+        </article>
+      </div>
+
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <h2>30-Day Readmission Heatmap &mdash; Department &times; Age Group</h2>
+            <p class="card-sub">Identifies high-risk patient cohorts for targeted discharge planning</p>
+          </div>
+          <div class="legend-inline">
+            <span><i class="dot heat-low"></i>&lt;10%</span>
+            <span><i class="dot heat-mid"></i>15%</span>
+            <span><i class="dot heat-high"></i>&gt;25%</span>
+          </div>
+        </div>
+        <div class="table-wrap" id="heatmap-readmit"></div>
+      </article>
+
+      <div class="chart-grid-2 equal">
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2>Discharge Outcome Distribution</h2>
+              <p class="card-sub">Clinical outcomes across filtered encounters</p>
+            </div>
+          </div>
+          <div class="chart-box" id="chart-outcomes"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2>Top 10 Diagnoses by Total Cost</h2>
+              <p class="card-sub">Highest-cost conditions driving hospital spend</p>
+            </div>
+          </div>
+          <div class="chart-box" id="chart-top-diagnoses"></div>
+        </article>
+      </div>
+    </main>
+
+    <!-- TAB 3: PATIENT ENCOUNTERS TABLE -->
+    <main id="tab-records" class="tab-panel">
+      <article class="card">
+        <div class="card-header table-toolbar">
+          <div>
+            <h2>Filtered Patient Encounters</h2>
+            <p class="card-sub" id="table-summary-text">Showing page 1</p>
+          </div>
+          <input
+            type="search"
+            id="table-search"
+            class="search-input"
+            placeholder="Search ID, diagnosis, doctor, department..."
+            aria-label="Search patient encounters"
+          />
+        </div>
+        <div class="table-wrap">
+          <table class="data-table sortable" id="encounters-table">
+            <thead>
+              <tr>
+                <th data-sort="id">Admission ID</th>
+                <th data-sort="patId">Patient</th>
+                <th data-sort="age">Age</th>
+                <th data-sort="dept">Department</th>
+                <th data-sort="admit">Admitted</th>
+                <th data-sort="type">Type</th>
+                <th data-sort="diag">Diagnosis</th>
+                <th data-sort="wait" class="num">Wait (m)</th>
+                <th data-sort="los" class="num">LOS (d)</th>
+                <th data-sort="cost" class="num">Cost ($)</th>
+                <th data-sort="out">Outcome</th>
+                <th data-sort="readmit">30d Readmit</th>
+              </tr>
+            </thead>
+            <tbody id="encounters-tbody"></tbody>
+          </table>
+        </div>
+        <div class="pagination" id="pagination"></div>
+      </article>
+    </main>
+
+    <footer class="footer">
+      <span>Healthcare Data Analytics &amp; Patient Insights Portfolio Project &middot; SQL + Python (Pandas/NumPy) + Power BI + Advanced Excel</span>
+      <span>Synthetic anonymized dataset &middot; Zero PHI</span>
+    </footer>
+  </div>
+
+  <!-- Shared floating tooltip -->
+  <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+
+  <script src="dashboard/data.js"></script>
+  <script src="dashboard/app.js"></script>
+</body>
+</html>

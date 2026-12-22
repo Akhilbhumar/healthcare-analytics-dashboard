@@ -1,0 +1,41 @@
+doctor_id,doctor_name,department_id,specialty,years_experience,shift
+DOC-001,Dr. Priya Nair,DEPT-01,Internal Medicine,19,Day
+DOC-002,Dr. Mei Nguyen,DEPT-01,Hospitalist,18,Day
+DOC-003,Dr. Daniel Carter,DEPT-01,Infectious Disease,7,Evening
+DOC-004,Dr. Lucas Bennett,DEPT-01,Geriatric Medicine,6,Evening
+DOC-005,Dr. Lucas Morales,DEPT-01,Pulmonary Care,8,Evening
+DOC-006,Dr. Marcus Vance,DEPT-02,Emergency Medicine,22,Day
+DOC-007,Dr. Noah Bennett,DEPT-02,Trauma Care,10,Day
+DOC-008,Dr. Kavya Iyer,DEPT-02,Acute Stabilization,8,Night
+DOC-009,Dr. Ethan Kim,DEPT-02,Critical Care EM,9,Evening
+DOC-010,Dr. Elena Rostova,DEPT-02,Toxicology,13,Day
+DOC-011,Dr. Rajesh Kulkarni,DEPT-03,Interventional Cardiology,18,Day
+DOC-012,Dr. Grace Hughes,DEPT-03,Heart Failure,18,Day
+DOC-013,Dr. Omar Al-Mansoor,DEPT-03,Electrophysiology,5,Night
+DOC-014,Dr. Nadia Farooq,DEPT-03,Preventive Cardiology,18,Day
+DOC-015,Dr. Liam Wright,DEPT-03,Cardiac ICU,9,Night
+DOC-016,Dr. Hannah Brooks,DEPT-04,Joint Replacement,19,Night
+DOC-017,Dr. Julian Hayes,DEPT-04,Spine Surgery,9,Day
+DOC-018,Dr. Maya Desai,DEPT-04,Sports Medicine,7,Day
+DOC-019,Dr. Victor Lopez,DEPT-04,Trauma Orthopedics,5,Evening
+DOC-020,Dr. Zara Khan,DEPT-04,Hand & Upper Limb,7,Day
+DOC-021,Dr. Sofia Mendoza,DEPT-05,General Pediatrics,24,Day
+DOC-022,Dr. Olivia Collins,DEPT-05,Pediatric Pulmonology,15,Night
+DOC-023,Dr. Gabriel Rivera,DEPT-05,Neonatal Care,15,Night
+DOC-024,Dr. Tessa Park,DEPT-05,Pediatric Infectious Disease,16,Night
+DOC-025,Dr. Arjun Reddy,DEPT-05,Adolescent Medicine,4,Day
+DOC-026,Dr. David Chen,DEPT-06,Stroke & Cerebrovascular,15,Day
+DOC-027,Dr. Samuel Foster,DEPT-06,Epilepsy,4,Evening
+DOC-028,Dr. Chloe Lin,DEPT-06,Movement Disorders,12,Night
+DOC-029,Dr. Nikhil Joshi,DEPT-06,Neurocritical Care,13,Day
+DOC-030,Dr. Iris Grant,DEPT-06,Clinical Neurology,14,Evening
+DOC-031,Dr. Ananya Sharma,DEPT-07,Medical Oncology,16,Night
+DOC-032,Dr. Rhea Kapoor,DEPT-07,Hematology,16,Evening
+DOC-033,Dr. Caleb Torres,DEPT-07,Radiation Oncology,18,Night
+DOC-034,Dr. Diya Bose,DEPT-07,Surgical Oncology,11,Evening
+DOC-035,Dr. Isaac Reed,DEPT-07,Palliative Oncology,18,Day
+DOC-036,Dr. Claire Bennett,DEPT-08,Obstetrics,18,Evening
+DOC-037,Dr. Karan Malhotra,DEPT-08,Maternal-Fetal Medicine,16,Day
+DOC-038,Dr. Sofia Silva,DEPT-08,High-Risk Pregnancy,11,Evening
+DOC-039,Dr. Mateo Cruz,DEPT-08,Gynecologic Surgery,18,Day
+DOC-040,Dr. Aarav Carter,DEPT-08,Perinatal Care,14,Night

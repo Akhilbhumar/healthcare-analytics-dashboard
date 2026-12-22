@@ -1,0 +1,29 @@
+department_name,age_group,admissions,readmissions_30d,readmission_rate_pct,avg_los_days,avg_cost_usd
+General Medicine,18-39 (Young Adult),479,60,12.53,4.31,3903
+General Medicine,40-59 (Middle Age),343,42,12.24,4.68,4557
+General Medicine,60-74 (Senior),353,57,16.15,5.2,5617
+General Medicine,75+ (Elderly),249,46,18.47,5.7,6604
+Emergency,0-17 (Pediatric),72,16,22.22,3.03,4101
+Emergency,18-39 (Young Adult),499,75,15.03,3.12,4288
+Emergency,40-59 (Middle Age),401,73,18.2,3.33,4970
+Emergency,60-74 (Senior),336,64,19.05,3.72,6185
+Emergency,75+ (Elderly),292,56,19.18,3.97,6901
+Cardiology,18-39 (Young Adult),43,13,30.23,5.37,10507
+Cardiology,40-59 (Middle Age),283,49,17.31,5.57,11439
+Cardiology,60-74 (Senior),301,74,24.58,6.47,14437
+Cardiology,75+ (Elderly),259,60,23.17,6.86,15553
+Orthopedics,18-39 (Young Adult),282,29,10.28,4.89,8824
+Orthopedics,40-59 (Middle Age),198,22,11.11,5.29,9745
+Orthopedics,60-74 (Senior),155,22,14.19,5.92,12202
+Orthopedics,75+ (Elderly),82,12,14.63,6.38,13185
+Pediatrics,0-17 (Pediatric),757,87,11.49,3.24,3234
+Neurology,18-39 (Young Adult),117,26,22.22,5.52,8683
+Neurology,40-59 (Middle Age),143,22,15.38,6.13,10501
+Neurology,60-74 (Senior),178,42,23.6,7.29,14462
+Neurology,75+ (Elderly),90,17,18.89,7.23,15150
+Oncology,18-39 (Young Adult),90,14,15.56,4.6,9627
+Oncology,40-59 (Middle Age),128,27,21.09,5.55,12531
+Oncology,60-74 (Senior),121,34,28.1,6.53,15576
+Oncology,75+ (Elderly),91,26,28.57,6.42,16929
+Maternity,18-39 (Young Adult),598,53,8.86,2.68,3665
+Maternity,40-59 (Middle Age),109,9,8.26,2.72,3380

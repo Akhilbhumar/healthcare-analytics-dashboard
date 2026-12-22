@@ -1,0 +1,117 @@
+// =============================================================================
+// DAX Measures Library — Healthcare Data Analytics & Patient Insights Dashboard
+// Import processed CSVs from data/processed/ into a Star Schema model.
+// Fact table: admissions | Dimensions: departments, doctors, patients, dim_date
+// =============================================================================
+
+// 1. Core Volume & Flow KPIs
+Total Admissions =
+COUNTROWS ( admissions )
+
+Total Discharges =
+CALCULATE (
+    COUNTROWS ( admissions ),
+    USERELATIONSHIP ( admissions[discharge_date], dim_date[Date] ),
+    admissions[is_discharged_in_period] = 1
+)
+
+Unique Patients =
+DISTINCTCOUNT ( admissions[patient_id] )
+
+Net Patient Flow =
+[Total Admissions] - [Total Discharges]
+
+Admissions PY =
+CALCULATE ( [Total Admissions], SAMEPERIODLASTYEAR ( dim_date[Date] ) )
+
+Admissions YoY % =
+DIVIDE ( [Total Admissions] - [Admissions PY], [Admissions PY] )
+
+// 2. Waiting Time & SLA Compliance
+Avg Waiting Time (min) =
+AVERAGE ( admissions[waiting_time_minutes] )
+
+Median Waiting Time (min) =
+MEDIAN ( admissions[waiting_time_minutes] )
+
+SLA Met Encounters =
+SUMX (
+    admissions,
+    VAR _target = RELATED ( departments[sla_wait_minutes] )
+    RETURN IF ( admissions[waiting_time_minutes] <= _target, 1, 0 )
+)
+
+SLA Compliance % =
+DIVIDE ( [SLA Met Encounters], [Total Admissions] )
+
+Wait Time Status =
+VAR _avgWait = [Avg Waiting Time (min)]
+VAR _sla = AVERAGE ( departments[sla_wait_minutes] )
+RETURN
+    SWITCH (
+        TRUE (),
+        _avgWait <= _sla, "Within SLA",
+        _avgWait <= _sla * 1.15, "Warning",
+        "Breach"
+    )
+
+// 3. Bed Capacity & Exact Overlap Bed Occupancy %
+Total Staffed Beds =
+SUM ( departments[bed_capacity] )
+
+Days in Context =
+COUNTROWS ( dim_date )
+
+Available Bed-Days =
+[Total Staffed Beds] * [Days in Context]
+
+Occupied Bed-Days =
+VAR _periodStart = MIN ( dim_date[Date] )
+VAR _periodEnd = MAX ( dim_date[Date] ) + 1
+RETURN
+    SUMX (
+        FILTER (
+            ALL ( admissions ),
+            admissions[admission_date] < _periodEnd
+                && admissions[discharge_date] > _periodStart
+                && admissions[department_id] IN VALUES ( departments[department_id] )
+        ),
+        VAR _start = MAX ( admissions[admission_date], _periodStart )
+        VAR _end = MIN ( admissions[discharge_date], _periodEnd )
+        RETURN MAX ( 0, DATEDIFF ( _start, _end, DAY ) )
+    )
+
+Bed Occupancy % =
+DIVIDE ( [Occupied Bed-Days], [Available Bed-Days] )
+
+Avg Length of Stay (days) =
+AVERAGE ( admissions[length_of_stay_days] )
+
+// 4. 30-Day Readmission & Financial Impact
+Readmissions 30D =
+CALCULATE ( COUNTROWS ( admissions ), admissions[readmitted_30d] = 1 )
+
+30-Day Readmission Rate % =
+DIVIDE ( [Readmissions 30D], [Total Admissions] )
+
+Total Revenue (USD) =
+SUM ( admissions[total_cost_usd] )
+
+Avg Cost per Admission =
+AVERAGE ( admissions[total_cost_usd] )
+
+Readmission Cost (USD) =
+CALCULATE ( [Total Revenue (USD)], admissions[readmitted_30d] = 1 )
+
+Readmission Cost Share % =
+DIVIDE ( [Readmission Cost (USD)], [Total Revenue (USD)] )
+
+Avg Patient Satisfaction =
+AVERAGE ( admissions[patient_satisfaction] )
+
+// 5. Rolling 3-Month Admissions (Trend Smoothing)
+Admissions 3M Rolling Avg =
+AVERAGEX (
+    DATESINPERIOD ( dim_date[Date], MAX ( dim_date[Date] ), -3, MONTH ),
+    [Total Admissions]
+)

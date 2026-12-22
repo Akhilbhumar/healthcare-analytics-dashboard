@@ -1,0 +1,9 @@
+department_id,department_name,floor_number,bed_capacity,sla_wait_minutes,avg_daily_cost,head_of_department
+DEPT-01,General Medicine,2,12,35,780,Dr. Priya Nair
+DEPT-02,Emergency,1,9,25,1150,Dr. Marcus Vance
+DEPT-03,Cardiology,3,9,30,1420,Dr. Rajesh Kulkarni
+DEPT-04,Orthopedics,4,7,40,1260,Dr. Hannah Brooks
+DEPT-05,Pediatrics,2,5,25,840,Dr. Sofia Mendoza
+DEPT-06,Neurology,5,6,35,1490,Dr. David Chen
+DEPT-07,Oncology,5,5,30,1680,Dr. Ananya Sharma
+DEPT-08,Maternity,3,4,20,960,Dr. Claire Bennett
