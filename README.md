@@ -133,3 +133,6 @@ Follow [`powerbi/POWERBI_BUILD_GUIDE.md`](powerbi/POWERBI_BUILD_GUIDE.md) to imp
 
 ## Data Privacy Note
 All patient names, encounters, billing figures, and clinical records are **100% synthetically generated** using a deterministic seed for reproducible analytics demonstrations. No real patient health information (PHI) is used.
+
+
+Retry GitHub Pages deployment
